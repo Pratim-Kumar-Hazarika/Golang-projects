@@ -24,8 +24,19 @@ func main() {
 
 	// highscores[5] = 678 this failes
 
-	fmt.Println("Highscores", highscores)
-	highscores = append(highscores, 99, 222, 999) //realocates memory...
-	fmt.Println("Highscores====", highscores)
+	// fmt.Println("Highscores", highscores)
+	// highscores = append(highscores, 99, 222, 999) //realocates memory...
+	// fmt.Println("Highscores====", highscores)
+
+	///remove values form slice based on index...
+
+	courses := []string{"Js", "Nodejs", "kafka", "RabbitMq", "Redis"}
+	fmt.Println(courses)
+	///remove kafka - index is 2
+	index := 2
+
+	courses = append(courses[:index], courses[index+1:]...)
+	fmt.Println("-----------")
+	fmt.Println(courses)
 
 }
