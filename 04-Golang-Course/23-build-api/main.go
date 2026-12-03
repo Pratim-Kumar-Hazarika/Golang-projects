@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"log"
 	"math/rand"
 	"net/http"
 	"strconv"
@@ -109,5 +110,13 @@ func deleteOneCourse(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
+	r := mux.NewRouter()
+	r.HandleFunc("/", serveHome).Methods(http.MethodGet)
+	r.HandleFunc("/courses", getAllCourses).Methods(http.MethodGet)
+	r.HandleFunc("/course/{id}", getOneCourse).Methods(http.MethodGet)
+	r.HandleFunc("/course", createOneCourse).Methods(http.MethodPost)
+	r.HandleFunc("/course/{id}", updateOneCourse).Methods(http.MethodPut)
+	r.HandleFunc("/course/{id}", deleteOneCourse).Methods(http.MethodDelete)
 
+	log.Fatal(http.ListenAndServe("9090", r))
 }
