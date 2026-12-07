@@ -8,18 +8,22 @@ import (
 	"time"
 
 	"github.com/joho/godotenv"
-	"go.mongodb.org/mongo-driver/mongo"
-	"go.mongodb.org/mongo-driver/mongo/options"
-	"go.mongodb.org/mongo-driver/x/mongo/driver/mongocrypt/options"
+	"go.mongodb.org/mongo-driver/v2/mongo"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
 func DBInstance() *mongo.Client {
-	err := godotenv.Load("../../.env")
+	err := godotenv.Load("../.env")
 	if err != nil {
-		log.Fatal("Error loading the .env variable")
+		log.Fatal("Error loading the .env variable:", err)
 	}
-	MongoDb := os.Getenv("MONGO_DB")
-	clientOptions := options.Client().ApplyURI(MongoDb)
+
+	mongoURI := os.Getenv("MONGO_DB")
+	if mongoURI == "" {
+		log.Fatal("MONGO_DB environment variable is missing")
+	}
+
+	clientOptions := options.Client().ApplyURI(mongoURI)
 
 	// Connect to MongoDB (Driver v2)
 	client, err := mongo.Connect(clientOptions)
@@ -34,8 +38,7 @@ func DBInstance() *mongo.Client {
 	)
 	defer cancel()
 
-	err = client.Ping(ctx, nil)
-	if err != nil {
+	if err := client.Ping(ctx, nil); err != nil {
 		log.Fatal("MongoDB ping failed:", err)
 	}
 
@@ -47,6 +50,5 @@ func DBInstance() *mongo.Client {
 var Client *mongo.Client = DBInstance()
 
 func OpenCollection(client *mongo.Client, collectionName string) *mongo.Collection {
-	var collection *mongo.Collection = client.Database("cluster0").Collection(collectionName)
-	return collection
+	return client.Database("cluster0").Collection(collectionName)
 }
