@@ -1,0 +1,38 @@
+syntax="proto3";
+
+option go_package = './protobuf';
+
+package greet_service;
+
+service GreetService {
+    //simple rpc
+    rpc SayHello(NoParam) returns (HelloResponse);
+
+    //server streaming rpc
+    rpc  SayHelloServerStreaming(NamesList) returns (stream HelloResponse);
+
+    //client streaming rpc
+    rpc SayHelloClientStreaming(stream HelloRequest) returns (MessageList);
+
+    //bidirection streaming rpc
+
+    rpc SayHelloBidirectinalStreaming(stream HelloRequest) returns ( stream HelloResponse);
+}
+
+message NoParam {};
+
+message HelloRequest {
+    string name = 1;
+}
+
+message HelloResponse {
+    string name = 1;
+}
+
+message NamesList {
+    repeated string name = 1;
+}
+
+message MessageList {
+    repeated string name = 1;
+}
