@@ -26,5 +26,6 @@ func main() {
 	}
 
 	// CallSayHello(client)
-	CallSayHelloServerStream(client, names)
+	// CallSayHelloServerStream(client, names)
+	CallSayHelloClientStream(client, names)
 }
