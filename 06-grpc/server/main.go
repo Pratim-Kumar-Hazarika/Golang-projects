@@ -11,7 +11,7 @@ import (
 const port = ":8080"
 
 type helloServer struct {
-	pb.GreetServiceServer
+	pb.UnimplementedGreetServiceServer
 }
 
 func main() {
