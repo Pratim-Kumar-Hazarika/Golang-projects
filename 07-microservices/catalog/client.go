@@ -5,6 +5,7 @@ import (
 
 	pb "github.com/pratim-kumar-hazarika/microservices/catalog/pb"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
 )
 
 type Client struct {
@@ -13,7 +14,10 @@ type Client struct {
 }
 
 func NewClient(url string) (*Client, error) {
-	conn, err := grpc.NewClient(url)
+	conn, err := grpc.NewClient(
+		url,
+		grpc.WithTransportCredentials(insecure.NewCredentials()),
+	)
 	if err != nil {
 		return nil, err
 	}
@@ -26,7 +30,7 @@ func (c *Client) Close() {
 }
 
 func (c *Client) PostProduct(ctx context.Context, name, description string, price float64) (*Product, error) {
-	r, err := c.service.PostProuct(
+	r, err := c.service.PostProduct(
 		ctx,
 		&pb.PostProductRequest{
 			Name:        name,

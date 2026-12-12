@@ -422,7 +422,7 @@ const file_catalog_proto_rawDesc = "" +
 	"\bproducts\x18\x01 \x03(\v2\v.pb.ProductR\bproducts2\xd1\x01\n" +
 	"\x0eCatalogService\x12?\n" +
 	"\n" +
-	"PostProuct\x12\x16.pb.PostProductRequest\x1a\x17.pb.PostProductResponse\"\x00\x12=\n" +
+	"PostProduct\x12\x16.pb.PostProductRequest\x1a\x17.pb.PostProductResponse\"\x00\x12=\n" +
 	"\n" +
 	"GetProduct\x12\x15.pb.GetProductRequest\x1a\x16.pb.GetProductResponse\"\x00\x12?\n" +
 	"\vGetProducts\x12\x16.pb.GetProductsRequest\x1a\x16.pb.GetProductsReponse\"\x00B@Z>github.com/pratim-kumar-hazarika/microservices/catalog;catalogb\x06proto3"
@@ -453,10 +453,10 @@ var file_catalog_proto_depIdxs = []int32{
 	0, // 0: pb.PostProductResponse.product:type_name -> pb.Product
 	0, // 1: pb.GetProductResponse.product:type_name -> pb.Product
 	0, // 2: pb.GetProductsReponse.products:type_name -> pb.Product
-	1, // 3: pb.CatalogService.PostProuct:input_type -> pb.PostProductRequest
+	1, // 3: pb.CatalogService.PostProduct:input_type -> pb.PostProductRequest
 	3, // 4: pb.CatalogService.GetProduct:input_type -> pb.GetProductRequest
 	5, // 5: pb.CatalogService.GetProducts:input_type -> pb.GetProductsRequest
-	2, // 6: pb.CatalogService.PostProuct:output_type -> pb.PostProductResponse
+	2, // 6: pb.CatalogService.PostProduct:output_type -> pb.PostProductResponse
 	4, // 7: pb.CatalogService.GetProduct:output_type -> pb.GetProductResponse
 	6, // 8: pb.CatalogService.GetProducts:output_type -> pb.GetProductsReponse
 	6, // [6:9] is the sub-list for method output_type

@@ -39,7 +39,7 @@ message GetProductsReponse {
 }
 
 service CatalogService {
-    rpc PostProuct(PostProductRequest) returns (PostProductResponse){
+    rpc PostProduct(PostProductRequest) returns (PostProductResponse){
     }
 
     rpc GetProduct(GetProductRequest) returns (GetProductResponse){
