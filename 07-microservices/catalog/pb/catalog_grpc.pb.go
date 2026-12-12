@@ -19,7 +19,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	CatalogService_PostProduct_FullMethodName  = "/pb.CatalogService/PostProduct"
+	CatalogService_PostProduct_FullMethodName = "/pb.CatalogService/PostProduct"
 	CatalogService_GetProduct_FullMethodName  = "/pb.CatalogService/GetProduct"
 	CatalogService_GetProducts_FullMethodName = "/pb.CatalogService/GetProducts"
 )

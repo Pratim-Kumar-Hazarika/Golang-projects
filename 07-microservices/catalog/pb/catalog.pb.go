@@ -419,10 +419,9 @@ const file_catalog_proto_rawDesc = "" +
 	"\x03ids\x18\x03 \x03(\tR\x03ids\x12\x14\n" +
 	"\x05query\x18\x04 \x01(\tR\x05query\"=\n" +
 	"\x12GetProductsReponse\x12'\n" +
-	"\bproducts\x18\x01 \x03(\v2\v.pb.ProductR\bproducts2\xd1\x01\n" +
-	"\x0eCatalogService\x12?\n" +
-	"\n" +
-	"PostProduct\x12\x16.pb.PostProductRequest\x1a\x17.pb.PostProductResponse\"\x00\x12=\n" +
+	"\bproducts\x18\x01 \x03(\v2\v.pb.ProductR\bproducts2\xd2\x01\n" +
+	"\x0eCatalogService\x12@\n" +
+	"\vPostProduct\x12\x16.pb.PostProductRequest\x1a\x17.pb.PostProductResponse\"\x00\x12=\n" +
 	"\n" +
 	"GetProduct\x12\x15.pb.GetProductRequest\x1a\x16.pb.GetProductResponse\"\x00\x12?\n" +
 	"\vGetProducts\x12\x16.pb.GetProductsRequest\x1a\x16.pb.GetProductsReponse\"\x00B@Z>github.com/pratim-kumar-hazarika/microservices/catalog;catalogb\x06proto3"
