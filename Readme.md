@@ -1,387 +1,154 @@
-# GraphQL API – Microservices
+## Queries
 
-GraphQL endpoint:
+Queries are used to retrieve accounts and products from their respective microservices.
 
-```text
-http://localhost:8000/playground
-```
+### 1. Get Accounts
 
-GraphQL Playground (if enabled):
+Retrieve all accounts with optional pagination or fetch a specific account using its ID.
 
-```text
-http://localhost:8000/
-```
-
----
-
-## 1. Queries
-
-Queries are used to fetch accounts and products.
-
-### 1.1 Get all accounts
-
-**GraphQL query**
+**Get all accounts**
 
 ```graphql
 query {
-  accounts {
-    id
-    name
-  }
-}
-```
-
-**Expected response**
-
-```json
-{
-  "data": {
-    "accounts": [
-      {
-        "id": "account-123",
-        "name": "Pratim"
-      },
-      {
-        "id": "account-456",
-        "name": "John"
-      }
-    ]
-  }
-}
-```
-
-### 1.2 Get accounts with pagination
-
-**GraphQL query**
-
-```graphql
-query {
-  accounts(
-    pagination: {
-      skip: 0
-      take: 10
+    accounts(pagination: {
+        skip: 0
+        take: 10
+    }) {
+        id
+        name
     }
-  ) {
-    id
-    name
-  }
 }
 ```
 
-**Variables**
-
-```json
-{
-  "pagination": {
-    "skip": 0,
-    "take": 10
-  }
-}
-```
-
-### 1.3 Get a single account by ID
+**Get account by ID**
 
 ```graphql
 query {
-  accounts(id: "YOUR_ACCOUNT_ID") {
-    id
-    name
-  }
-}
-```
-
-**Variables**
-
-```json
-{
-  "id": "YOUR_ACCOUNT_ID"
-}
-```
-
-### 1.4 Get all products
-
-```graphql
-query {
-  products {
-    id
-    name
-    description
-    price
-  }
-}
-```
-
-### 1.5 Search products
-
-Search products using the `query` argument.
-
-```graphql
-query {
-  products(query: "iPhone") {
-    id
-    name
-    description
-    price
-  }
-}
-```
-
-**Variables**
-
-```json
-{
-  "query": "iPhone"
-}
-```
-
-### 1.6 Search products with pagination
-
-```graphql
-query {
-  products(
-    pagination: {
-      skip: 0
-      take: 10
+    accounts(id: "ACCOUNT_ID") {
+        id
+        name
     }
-    query: "iPhone"
-  ) {
-    id
-    name
-    description
-    price
-  }
 }
 ```
 
-**Variables**
+### 2. Get Products
 
-```json
-{
-  "pagination": {
-    "skip": 0,
-    "take": 10
-  },
-  "query": "iPhone"
-}
-```
+Retrieve all products with optional pagination and search, or fetch a specific product using its ID.
 
-### 1.7 Get a single product by ID
+**Get all products**
 
 ```graphql
 query {
-  products(id: "YOUR_PRODUCT_ID") {
-    id
-    name
-    description
-    price
-  }
+    products(pagination: {
+        skip: 0
+        take: 10
+    }) {
+        id
+        name
+        description
+        price
+    }
 }
 ```
 
-**Variables**
-
-```json
-{
-  "id": "YOUR_PRODUCT_ID"
-}
-```
-
----
-
-## 2. Mutations
-
-Mutations are used to create accounts, products, and orders.
-
-### 2.1 Create an account
-
-**GraphQL mutation**
+**Search products**
 
 ```graphql
-mutation CreateAccount($input: AccountInput!) {
-  createAccount(in: $input) {
-    id
-    name
-  }
-}
-```
-
-**Variables / Payload**
-
-```json
-{
-  "input": {
-    "name": "Pratim"
-  }
-}
-```
-
-**Expected response**
-
-```json
-{
-  "data": {
-    "createAccount": {
-      "id": "account-123",
-      "name": "Pratim"
+query {
+    products(query: "MacBook") {
+        id
+        name
+        description
+        price
     }
-  }
 }
 ```
 
-### 2.2 Create a product
-
-**GraphQL mutation**
+**Get product by ID**
 
 ```graphql
-mutation CreateProduct($input: ProductInput!) {
-  createProduct(in: $input) {
-    id
-    name
-    description
-    price
-  }
-}
-```
-
-**Variables / Payload**
-
-```json
-{
-  "input": {
-    "name": "iPhone 17",
-    "description": "Apple iPhone 17 256GB",
-    "price": 79999
-  }
-}
-```
-
-**Expected response**
-
-```json
-{
-  "data": {
-    "createProduct": {
-      "id": "product-123",
-      "name": "iPhone 17",
-      "description": "Apple iPhone 17 256GB",
-      "price": 79999
+query {
+    products(id: "PRODUCT_ID") {
+        id
+        name
+        description
+        price
     }
-  }
 }
 ```
 
-### 2.3 Create an order
+## Mutations
 
-**GraphQL mutation**
+Mutations are used to create accounts, products, and orders through their respective microservices.
+
+### 1. Create Account
+
+Create a new account by providing the account name.
 
 ```graphql
-mutation CreateOrder($input: OrderInput!) {
-  createOrder(in: $input) {
-    id
-    createdAt
-    totalPrice
-  }
-}
-```
-
-**Variables / Payload**
-
-```json
-{
-  "input": {
-    "accountId": "YOUR_ACCOUNT_ID",
-    "products": [
-      {
-        "id": "YOUR_PRODUCT_ID",
-        "quantity": 2
-      },
-      {
-        "id": "ANOTHER_PRODUCT_ID",
-        "quantity": 1
-      }
-    ]
-  }
-}
-```
-
-**Expected response**
-
-```json
-{
-  "data": {
-    "createOrder": {
-      "id": "order-123",
-      "createdAt": "2026-12-12T12:30:00Z",
-      "totalPrice": 159998
+mutation {
+    createAccount(account: {
+        name: "John Doe"
+    }) {
+        id
+        name
     }
-  }
 }
 ```
 
----
+### 2. Create Product
 
-## 3. Testing workflow
+Create a new product by providing its name, description, and price.
 
-Follow this order when testing the complete microservices application.
-
-| Step | Operation           | Purpose                   |
-| ---- | ------------------- | ------------------------- |
-| 1    | CreateAccount       | Create a customer         |
-| 2    | CreateProduct       | Add products to catalog   |
-| 3    | Accounts            | Verify customer           |
-| 4    | Products            | Verify products           |
-| 5    | Products search     | Test Elasticsearch search |
-| 6    | CreateOrder         | Place an order            |
-| 7    | Accounts / Products | Verify stored data        |
-
-### Important
-
-When creating an order, use the IDs returned by the previous mutations.
-
-For example:
-
-- `accountId` → ID returned by `createAccount`
-- `products[].id` → ID returned by `createProduct`
-
-Do not use arbitrary IDs.
-
----
-
-## 4. Microservices architecture
-
-```text
-                 GraphQL
-              localhost:8000
-                    |
-          +---------+---------+
-          |         |         |
-          v         v         v
-       Account   Catalog    Order
-       Service   Service   Service
-          |         |         |
-          v         v         v
-       Postgres Elasticsearch Postgres
+```graphql
+mutation {
+    createProduct(account: {
+        name: "MacBook Pro M4"
+        description: "Apple MacBook Pro with M4 chip"
+        price: 1999.99
+    }) {
+        id
+        name
+        description
+        price
+    }
+}
 ```
 
-### Services and databases
+### 3. Create Order
 
-| Service | Database      | Responsibility                |
-| ------- | ------------- | ----------------------------- |
-| Account | PostgreSQL    | Account management            |
-| Catalog | Elasticsearch | Product management and search |
-| Order   | PostgreSQL    | Order management              |
-| GraphQL | None          | API gateway for clients       |
+Create an order for an existing account by providing the account ID and a list of products with their respective quantities.
 
----
+```graphql
+mutation {
+    createOrder(account: {
+        accountId: "ACCOUNT_ID"
+        products: [
+            {
+                id: "PRODUCT_ID_1"
+                quantity: 2
+            }
+            {
+                id: "PRODUCT_ID_2"
+                quantity: 1
+            }
+        ]
+    }) {
+        id
+        createdAt
+        totalPrice
+    }
+}
+```
 
-## 5. Important notes
+**Note:** Product quantities must be greater than zero. The order service handles order creation and total price calculation.
 
-- `skip` controls how many records to skip.
-- `take` controls how many records to fetch.
-- `query` is used for product search.
-- `id` fetches a specific account or product.
-- `quantity` must be greater than zero.
-- `createOrder` communicates with the Account and Catalog services through the Order service.
-- Each mutation returns the created resource or its relevant fields.
+## Query & Mutation Summary
 
-**Note:** The example IDs, responses, and sample values are illustrative. Actual GraphQL input names and scalar types should match your generated schema.
+| Operation | Type | Description |
+|---|---|---|
+| `accounts` | Query | Retrieve accounts with pagination or ID filtering |
+| `products` | Query | Retrieve products with pagination, search, or ID filtering |
+| `createAccount` | Mutation | Create a new account |
+| `createProduct` | Mutation | Create a new product |
+| `createOrder` | Mutation | Create an order for an account |
