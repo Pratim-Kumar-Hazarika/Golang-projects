@@ -1,11 +1,16 @@
 package main
 
-import "github.com/99designs/gqlgen/graphql"
+import (
+	"github.com/99designs/gqlgen/graphql"
+	"github.com/pratim-kumar-hazarika/microservices/account"
+	"github.com/pratim-kumar-hazarika/microservices/catalog"
+	"github.com/pratim-kumar-hazarika/microservices/order"
+)
 
 type Server struct {
-	// accountClient *account.Client
-	// catalogClient *catalog.Client
-	// orderClient   *order.Client
+	accountClient *account.Client
+	catalogClient *catalog.Client
+	orderClient   *order.Client
 }
 
 func NewGraphQLServer(accountUrl, catalogUrl, orderUrl string) (*Server, error) {
@@ -26,9 +31,9 @@ func NewGraphQLServer(accountUrl, catalogUrl, orderUrl string) (*Server, error) 
 	}
 	return &Server{
 		accountClient,
-		orderClient,
 		catalogClient,
-	}
+		orderClient,
+	}, nil
 }
 
 func (s *Server) Mutation() MutationResolver {
@@ -50,5 +55,7 @@ func (s *Server) Account() AccountResolver {
 }
 
 func (s *Server) ToExecutableSchema() graphql.ExecutableSchema {
-	return NewExecutableSchema(Config{Resolvers: s})
+	return NewExecutableSchema(Config{
+		Resolvers: s,
+	})
 }
